@@ -1,0 +1,101 @@
+<section class="about-hero">
+  <div class="container">
+    <div class="about-hero__top">
+      <div>
+        <p class="eyebrow">Chi siamo / Anaya Edile</p>
+        <h1>Un'impresa di persone.<br />Prima di tutto.</h1>
+      </div>
+      <p class="lede">
+        Siamo artigiani, tecnici e persone di parola. Dal 2011 mettiamo esperienza e responsabilità
+        al servizio di chi vuole costruire, rinnovare e vivere meglio i propri spazi.
+      </p>
+    </div>
+
+    <figure class="about-hero__media media">
+      <img
+        src="images/team.jpg"
+        alt="Interno ristrutturato con pareti tinteggiate, pavimento in legno e finestra luminosa"
+        fetchpriority="high"
+      />
+    </figure>
+
+    <div class="promise">
+      <h2>Il nostro nome è<br />una promessa.</h2>
+      <p>
+        Anaya Edile nasce a Vigevano dall'incontro tra esperienza di cantiere e visione progettuale.
+        Siamo cresciuti un lavoro alla volta, grazie alla fiducia dei clienti e a una convinzione
+        semplice: la qualità si vede nei dettagli, ma si misura nel tempo. Ogni giorno seguiamo
+        privati, attività e condomini in tutta Italia, con interventi di ristrutturazione, imbiancatura,
+        demolizione, posa piastrelle, pulizie, assistenza impianti e abbassamenti in cartongesso.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container">
+    <p class="eyebrow">Quello che facciamo</p>
+    <h2 class="about-services__title">I servizi che offriamo.</h2>
+
+    <div class="about-services__grid">
+      @for (service of services; track service.slug; let i = $index) {
+        <a
+          class="service-item"
+          [class.service-item--compact]="i > 2"
+          [routerLink]="['/servizi']"
+          [fragment]="service.slug"
+        >
+          <span class="service-item__number">{{ service.number }}</span>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.short }}</p>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section team-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Persone al lavoro</p>
+        <h2>Sai sempre con chi parlare.</h2>
+      </div>
+      <p class="section-head__note">
+        Una squadra affiatata, affiancata da una rete di professionisti e artigiani di fiducia.
+      </p>
+    </div>
+
+    <div class="team">
+      @for (member of team; track member.name) {
+        <article class="person">
+          <div class="person__media media">
+            <img [src]="member.image" [alt]="member.alt" loading="lazy" />
+          </div>
+          <h3>{{ member.name }}</h3>
+          <p class="person__role">{{ member.role }}</p>
+          <p class="person__text">{{ member.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="method">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">Dall'idea alla consegna</p>
+    <h2>Un metodo semplice. Un lavoro serio.</h2>
+
+    <div class="method__grid">
+      @for (step of steps; track step.n) {
+        <div class="method__item">
+          <span class="method__number">{{ step.n }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-band variant="tan" />

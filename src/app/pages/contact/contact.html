@@ -1,0 +1,240 @@
+<section class="contact-hero">
+  <div class="container contact-hero__grid">
+    <div>
+      <p class="eyebrow">Contatti / Iniziamo da qui</p>
+      <h1>Il tuo progetto<br />comincia qui.</h1>
+    </div>
+    <p class="lede">
+      Una casa da rinnovare, un'idea da realizzare o un problema da risolvere. Raccontaci di cosa hai
+      bisogno.
+    </p>
+  </div>
+</section>
+
+<section class="contact-main">
+  <div class="container contact-main__grid">
+    <aside class="contact-card">
+      <p class="eyebrow eyebrow--light">Preferisci parlare?</p>
+      <h2>Siamo a un<br />passo da te.</h2>
+
+      <ul class="contact-list">
+        <li>
+          <app-icon name="phone" [size]="15" />
+          <div>
+            <span>Chiamaci</span>
+            <a href="tel:+393334977849">+39 333 497 7849</a>
+            <small>Lun–Ven · 8:00–18:00</small>
+          </div>
+        </li>
+        <li>
+          <app-icon name="mail" [size]="15" />
+          <div>
+            <span>Scrivici</span>
+            <a href="mailto:anayaedile@gmail.com">anayaedile@gmail.com</a>
+            <small>Ti rispondiamo entro 2 giorni lavorativi.</small>
+          </div>
+        </li>
+        <li>
+          <app-icon name="pin" [size]="15" />
+          <div>
+            <span>Vieni a trovarci</span>
+            <strong>Vigevano, 27029</strong>
+            <small>Italia · Su appuntamento</small>
+          </div>
+        </li>
+      </ul>
+
+      <div class="province-card">
+        <strong>Operiamo in tutta Italia</strong>
+        <p>Realizziamo interventi in tutto il Paese: contattaci per valutare insieme tempi e modalità del tuo progetto.</p>
+      </div>
+
+      <a
+        class="whatsapp-btn"
+        href="https://wa.me/393334977849?text=Ciao%20Anaya%20Edile%2C%20vorrei%20informazioni%20per%20un%20preventivo."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <app-icon name="whatsapp" [size]="24" />
+        Scrivici su WhatsApp
+      </a>
+    </aside>
+
+    <div class="form-card">
+      @if (sent()) {
+        <div class="success" role="status">
+          <strong>Grazie, richiesta inviata.</strong>
+          Ti risponderemo entro due giorni lavorativi per approfondire il tuo progetto.
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <h2>Richiedi un preventivo</h2>
+        <p class="form-card__intro">
+          Bastano poche informazioni per iniziare. Ti ricontatteremo per approfondire e concordare un
+          eventuale sopralluogo.
+        </p>
+        <p class="form-card__note">I campi contrassegnati con * sono obbligatori.</p>
+
+        <div class="form-grid">
+          <div class="field field--full">
+            <label for="name">Nome e cognome *</label>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Come ti chiami?"
+              autocomplete="name"
+              [class.is-invalid]="isInvalid('name')"
+            />
+            @if (isInvalid('name')) {
+              <p class="error">Inserisci il tuo nome e cognome.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="email">Indirizzo email *</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="nome@esempio.it"
+              autocomplete="email"
+              [class.is-invalid]="isInvalid('email')"
+            />
+            @if (isInvalid('email')) {
+              <p class="error">Inserisci un indirizzo email valido.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="phone">Telefono</label>
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="Il tuo numero di telefono"
+              autocomplete="tel"
+            />
+          </div>
+
+          <div class="field field--select select-field">
+            <label id="service-label" for="service-trigger">Tipo di intervento *</label>
+            <button
+              id="service-trigger"
+              type="button"
+              class="select-trigger"
+              [class.is-open]="selectOpen()"
+              [class.is-invalid]="isInvalid('service')"
+              aria-haspopup="listbox"
+              [attr.aria-expanded]="selectOpen()"
+              aria-labelledby="service-label"
+              (click)="toggleSelect()"
+            >
+              <span [class.is-placeholder]="!selectedService()">
+                {{ selectedService() || 'Seleziona un servizio' }}
+              </span>
+              <app-icon name="chevron" [size]="12" />
+            </button>
+
+            @if (selectOpen()) {
+              <div class="select-panel" role="listbox" aria-labelledby="service-label">
+                @for (service of services; track service.slug) {
+                  <button
+                    type="button"
+                    class="select-option"
+                    role="option"
+                    [class.is-selected]="selectedService() === service.title"
+                    [attr.aria-selected]="selectedService() === service.title"
+                    (click)="choose(service.title)"
+                  >
+                    {{ service.title }}
+                  </button>
+                }
+              </div>
+            }
+
+            <p class="select-status">
+              @if (selectedService()) {
+                Servizio selezionato: <strong>{{ selectedService() }}</strong>.
+              } @else {
+                Seleziona il servizio di cui hai bisogno.
+              }
+            </p>
+
+            @if (isInvalid('service')) {
+              <p class="error">Seleziona il tipo di intervento.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="city">Comune dell'intervento</label>
+            <input id="city" type="text" formControlName="city" placeholder="Es. Vigevano" />
+          </div>
+
+          <div class="field field--full">
+            <label for="message">Messaggio *</label>
+            <textarea
+              id="message"
+              rows="5"
+              formControlName="message"
+              placeholder="Descrivi il lavoro che hai in mente, lo stato dello spazio e i tempi desiderati."
+              [class.is-invalid]="isInvalid('message')"
+            ></textarea>
+            @if (isInvalid('message')) {
+              <p class="error">Raccontaci brevemente di cosa hai bisogno.</p>
+            }
+          </div>
+
+          <div class="field field--full privacy-field">
+            <label class="checkbox">
+              <input type="checkbox" formControlName="privacy" />
+              <span>
+                Ho letto l'<a class="text-link" href="#">informativa sulla privacy</a> e acconsento al
+                trattamento dei miei dati per ricevere una risposta alla richiesta. *
+              </span>
+            </label>
+            @if (isInvalid('privacy')) {
+              <p class="error">Per inviare la richiesta è necessario acconsentire al trattamento dei dati.</p>
+            }
+          </div>
+
+          <div class="form-actions field--full">
+            <button class="btn" type="submit">
+              Invia la richiesta
+              <app-icon name="arrow" [size]="15" />
+            </button>
+            <p>Nessun impegno. Solo un primo passo,<br />fatto insieme.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="meeting">
+  <div class="container meeting__grid">
+    <figure class="meeting__media media">
+      <img
+        src="images/contact.jpg"
+        alt="Interno ristrutturato e luminoso con pavimento in legno e porta aperta verso gli ambienti"
+        loading="lazy"
+      />
+    </figure>
+    <div class="meeting__body">
+      <p class="eyebrow">Un incontro concreto</p>
+      <h2>Le idee migliori nascono parlando insieme.</h2>
+      <p class="meeting__text">
+        Riceviamo su appuntamento, così possiamo dedicarti il tempo giusto. Porta planimetrie,
+        fotografie o semplicemente le tue idee: partiremo da lì.
+      </p>
+      <div class="meeting__note">
+        <app-icon name="doc" [size]="18" />
+        <p>
+          Hai già un progetto? Invia una prima descrizione: valuteremo insieme documenti e prossimi
+          passi.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

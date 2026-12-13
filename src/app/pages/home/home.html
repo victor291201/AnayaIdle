@@ -1,0 +1,140 @@
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow">Solide basi, nuove possibilità</p>
+      <h1>Costruiamo.<br />Rinnoviamo.<br />Ci siamo.</h1>
+      <p class="hero__lede">
+        Dalla prima idea all'ultima finitura. Costruzioni, ristrutturazioni e riparazioni in tutta
+        Italia, con la cura di chi sa fare.
+      </p>
+      <div class="hero__actions">
+        <a class="btn" routerLink="/contatti">
+          Parliamo del tuo progetto
+          <app-icon name="arrow" [size]="15" />
+        </a>
+        <a class="btn btn--outline" routerLink="/servizi">
+          I nostri servizi
+          <app-icon name="arrow" [size]="15" />
+        </a>
+      </div>
+      <p class="hero__note">Un solo referente. Un preventivo chiaro. Nessuna sorpresa.</p>
+    </div>
+
+    <figure class="hero__media">
+      <img
+        src="images/hero.jpg"
+        alt="Sala luminosa ristrutturata con pavimento in legno, finestre ad arco e carta da parati floreale"
+        fetchpriority="high"
+      />
+      <figcaption>
+        <span>Una nuova vita, dalle fondamenta.</span>
+        <span class="hero__tag">Tutta Italia · Ristrutturazione</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats__inner">
+    <h2>Il valore di<br />lavorare bene.</h2>
+    <div class="stats__items">
+      @for (stat of stats; track stat.label) {
+        <div class="stats__item">
+          <strong>{{ stat.value }}</strong>
+          <span>{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section services">
+  <div class="container">
+    <div class="services__head">
+      <p class="eyebrow">Cosa facciamo</p>
+      <div class="services__intro">
+        <h2>Ogni spazio merita<br />un lavoro fatto bene.</h2>
+        <p>
+          Un'impresa, tutte le competenze. Ti accompagniamo in ogni fase, con soluzioni concrete e su
+          misura.
+        </p>
+      </div>
+    </div>
+
+    <div class="services__grid">
+      @for (service of services; track service.slug) {
+        <a class="card" [routerLink]="['/servizi']" [fragment]="service.slug">
+          <div class="card__top">
+            <app-icon [name]="service.icon" [size]="26" />
+            <span class="card__number">{{ service.number }}</span>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.short }}</p>
+          <span class="link-arrow card__link">
+            Scopri il servizio
+            <app-icon name="arrow" [size]="13" />
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="craft">
+  <div class="craft__media">
+    <img
+      src="images/artisan.jpg"
+      alt="Artigiano al lavoro nella posa di un pavimento in un cantiere"
+      loading="lazy"
+    />
+  </div>
+  <div class="craft__body">
+    <p class="eyebrow">Il nostro modo di lavorare</p>
+    <h2>Mani esperte.<br />Parole chiare.</h2>
+    <p class="craft__text">
+      Crediamo che un buon cantiere inizi da una buona relazione. Ascoltiamo, pianifichiamo e
+      manteniamo gli impegni, senza lasciare nulla al caso.
+    </p>
+    <ul class="checks">
+      @for (item of checklist; track item) {
+        <li>
+          <app-icon name="check" [size]="15" />
+          {{ item }}
+        </li>
+      }
+    </ul>
+    <a class="btn btn--outline" routerLink="/chi-siamo">
+      Conosci Anaya Edile
+      <app-icon name="arrow" [size]="15" />
+    </a>
+  </div>
+</section>
+
+<section class="section projects">
+  <div class="container">
+    <div class="projects__head">
+      <div>
+        <p class="eyebrow">Spazi trasformati</p>
+        <h2>Il nostro lavoro, da vicino.</h2>
+      </div>
+      <p class="projects__note">Una selezione di progetti esemplificativi</p>
+    </div>
+
+    <div class="projects__grid">
+      @for (project of projects; track project.title) {
+        <a class="project" routerLink="/servizi">
+          <span class="project__media media">
+            <img [src]="project.image" [alt]="project.alt" loading="lazy" />
+          </span>
+          <span class="project__caption">
+            <strong>{{ project.title }}</strong>
+            <app-icon name="arrow" [size]="16" />
+          </span>
+          <span class="project__meta">{{ project.meta }}</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-band />

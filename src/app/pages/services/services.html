@@ -1,0 +1,90 @@
+<section class="services-hero">
+  <div class="container services-hero__grid">
+    <div class="services-hero__content">
+      <p class="eyebrow">I nostri servizi</p>
+      <h1>Professionalità<br />in ogni lavoro.</h1>
+      <p class="lede">
+        Interventi completi o lavori mirati: mettiamo le competenze giuste al servizio del tuo
+        spazio. Un unico interlocutore, per un risultato che dura.
+      </p>
+      <a class="btn" routerLink="/contatti">
+        Troviamo la soluzione giusta
+        <app-icon name="arrow" [size]="15" />
+      </a>
+    </div>
+    <figure class="services-hero__media media">
+      <img
+        src="images/stairs.jpg"
+        alt="Stanza luminosa ristrutturata con pavimento in legno e porta finestra sul balcone"
+        fetchpriority="high"
+      />
+    </figure>
+  </div>
+</section>
+
+<div class="service-nav-wrap">
+  <nav class="container service-nav" aria-label="Vai al servizio">
+    @for (service of services; track service.slug) {
+      <a [routerLink]="['/servizi']" [fragment]="service.slug">
+        <span>{{ service.number }}</span>
+        {{ service.nav }}
+      </a>
+    }
+  </nav>
+</div>
+
+<section class="services-list">
+  <div class="container">
+    @for (service of services; track service.slug) {
+      <article class="service-row" [id]="service.slug">
+        <figure class="service-row__media media">
+          <img [src]="service.image" [alt]="service.alt" loading="lazy" />
+        </figure>
+
+        <div class="service-row__body">
+          <h2 class="service-row__title">
+            <span class="service-row__number">{{ service.number }}</span>
+            {{ service.title }}
+          </h2>
+          <p class="service-row__desc">{{ service.description }}</p>
+
+          <h3 class="service-row__label">Cosa comprende</h3>
+          <ul class="bullets">
+            @for (bullet of service.bullets; track bullet) {
+              <li>{{ bullet }}</li>
+            }
+          </ul>
+
+          <a class="service-row__cta" routerLink="/contatti">
+            Richiedi un preventivo per questo servizio
+            <app-icon name="arrow" [size]="13" />
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="conversation">
+  <div class="container">
+    <div class="conversation__head">
+      <div>
+        <p class="eyebrow">Il tuo progetto, passo dopo passo</p>
+        <h2>Si comincia da una conversazione.</h2>
+      </div>
+      <p class="conversation__note">Nessun impegno al primo contatto. Il sopralluogo viene concordato insieme.</p>
+    </div>
+
+    <div class="conversation__grid">
+      @for (step of steps; track step.n) {
+        <div class="conversation__item">
+          <span>{{ step.n }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-band />

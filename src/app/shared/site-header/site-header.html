@@ -1,0 +1,54 @@
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span class="topbar__tag">Costruzioni, ristrutturazioni e riparazioni · Tutta Italia</span>
+    <a class="topbar__phone" href="tel:+393334977849">Parlamone: +39 333 497 7849</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" routerLink="/" aria-label="Anaya Edile — Home" (click)="close()">
+      <app-logo />
+    </a>
+
+    <nav
+      id="main-nav"
+      class="nav"
+      [class.nav--open]="menuOpen()"
+      aria-label="Navigazione principale"
+    >
+      <a
+        routerLink="/"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="close()"
+        >Home</a
+      >
+      <a routerLink="/chi-siamo" routerLinkActive="is-active" (click)="close()">Chi siamo</a>
+      <a routerLink="/servizi" routerLinkActive="is-active" (click)="close()">Servizi</a>
+      <a routerLink="/contatti" routerLinkActive="is-active" (click)="close()">Contatti</a>
+      <a class="btn nav__cta" routerLink="/contatti" (click)="close()">
+        Richiedi un preventivo
+        <app-icon name="arrow" [size]="15" />
+      </a>
+    </nav>
+
+    <a class="btn header__cta" routerLink="/contatti">
+      Richiedi un preventivo
+      <app-icon name="arrow" [size]="15" />
+    </a>
+
+    <button
+      class="burger"
+      type="button"
+      [class.burger--open]="menuOpen()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="main-nav"
+      aria-label="Apri il menu"
+      (click)="toggle()"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
